@@ -1,4 +1,4 @@
-# Dining Philosophers Simulator
+# 🍴 Dining Philosophers Simulator
 
 An interactive, bilingual (English / Arabic) simulation of the classic **Dining Philosophers** problem. It shows how philosophers compete for shared resources (forks), how a **deadlock** forms, and how it can be prevented using **Resource Ordering**.
 
@@ -6,7 +6,7 @@ Built with plain **HTML, CSS and JavaScript**. No frameworks, no build step.
 
 > Operating Systems course project &middot; Deadlocks (Chapter 8)
 
-**Live demo:** https://`<username>`.github.io/`<repository-name>`/
+**Live demo:** https://rehamscloud.github.io/Dining-Philosophers-Simulation/
 
 ---
 
