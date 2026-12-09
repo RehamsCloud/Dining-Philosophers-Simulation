@@ -132,7 +132,7 @@ The built-in self-tests cover state transitions, fork allocation and release, mu
 | **Rehma Wan Deraman** | Simulation Logic Development | Implementing philosopher states, fork allocation and release, deadlock detection, and deadlock prevention using the Resource Ordering method. |
 | **Roaa Alturkistani** | Interaction, Integration & Testing | Connecting the frontend to the simulation logic, implementing interactive controls, updating visual states, displaying event logs, and testing the integrated simulation. |
 
-Course Information
-Course: Operating Systems
-University: Umm Al-Qura University
-Instructor: Dr. Maryam Alsolami
+## Course Information
+- **Course:** Operating Systems
+- **University:** Umm Al-Qura University
+- **Instructor:** Dr. Maryam Alsolami
