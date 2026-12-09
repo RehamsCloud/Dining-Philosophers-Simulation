@@ -128,7 +128,7 @@ The built-in self-tests cover state transitions, fork allocation and release, mu
 
 | Team Member | Role | Responsibilities |
 | --- | --- | --- |
-| **Marwah Ahmed Almehmadi** | UI & Frontend Development | Designing and developing the interface using HTML and CSS, preparing Arabic and English interface content, improving visual elements, and documenting frontend modifications. |
-| **Rehma Hussein Wan Deraman** | Simulation Logic Development | Implementing philosopher states, fork allocation and release, deadlock detection, and deadlock prevention using the Resource Ordering method. |
-| **Roaa Asim Alturkistani** | Interaction, Integration & Testing | Connecting the frontend to the simulation logic, implementing interactive controls, updating visual states, displaying event logs, and testing the integrated simulation. |
+| **Marwah Almehmadi** | UI & Frontend Development | Designing and developing the interface using HTML and CSS, preparing Arabic and English interface content, improving visual elements, and documenting frontend modifications. |
+| **Rehma Wan Deraman** | Simulation Logic Development | Implementing philosopher states, fork allocation and release, deadlock detection, and deadlock prevention using the Resource Ordering method. |
+| **Roaa Alturkistani** | Interaction, Integration & Testing | Connecting the frontend to the simulation logic, implementing interactive controls, updating visual states, displaying event logs, and testing the integrated simulation. |
 
