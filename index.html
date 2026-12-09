@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.title" data-i18n-ar="محاكي الفلاسفة المتعشّين">Dining Philosophers Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Arabic copy is stored in data-i18n-ar. See CHANGELOG.md for the language and state hooks. -->
+  <header class="course-bar">
+    <div class="shell course-bar-inner">
+      <div class="course">
+        <span class="course-mark" aria-hidden="true">◈</span>
+        <span class="course-name" data-i18n="course.name" data-i18n-ar="نظم التشغيل">Operating Systems</span>
+        <bdi class="course-code" dir="ltr">CS3608</bdi>
+      </div>
+      <div class="language-control">
+        <label class="sr-only" for="language-select" data-i18n="language.label" data-i18n-ar="لغة الواجهة">Interface language</label>
+        <select id="language-select" disabled>
+          <option value="en" lang="en" dir="ltr" selected>English</option>
+          <option value="ar" lang="ar" dir="rtl">العربية</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <p class="chapter" data-i18n="course.chapter" data-i18n-ar="الفصل 8 · التعطّل">Chapter 8 · Deadlocks</p>
+      <h1><span data-i18n="page.heading" data-i18n-ar="محاكي الفلاسفة المتعشّين">Dining Philosophers Simulator</span></h1>
+      <p class="intro-copy" data-i18n="problem.summary" data-i18n-ar="يمثّل كل فيلسوف خيط تنفيذ، وتمثّل كل شوكة موردًا مشتركًا. يحتاج الفيلسوف إلى الشوكتين المجاورتين له كي يأكل، ثم يحرّرهما لغيره.">Each philosopher represents a thread, and each fork is a shared resource. A philosopher needs both neighboring forks to eat, then releases them for others to use.</p>
+    </header>
+
+    <div class="dashboard">
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <header class="table-header">
+          <div>
+            <h2 id="table-title" data-i18n="table.title" data-i18n-ar="طاولة الفلاسفة">The dining table</h2>
+            <p class="table-caption" data-i18n="table.caption" data-i18n-ar="كل شوكة مشتركة بين فيلسوفين متجاورين.">Each fork is shared by two neighbors.</p>
+          </div>
+          <div class="step-count"><span data-i18n="table.step" data-i18n-ar="الخطوة">Step</span> <bdi id="step-count" dir="ltr">00</bdi></div>
+        </header>
+
+        <!-- Physical coordinates are shared by both languages. F1 is between P1 and P2, and F5 is between P5 and P1. -->
+        <div class="table-stage">
+          <div class="tabletop" aria-hidden="true">
+            <div class="table-center">
+              <span data-i18n="table.resources" data-i18n-ar="الموارد المشتركة">Shared resources</span>
+              <strong data-i18n="table.forkCount" data-i18n-ar="5 شوكات">5 forks</strong>
+            </div>
+          </div>
+
+          <!-- data-state sets the regular colors. data-deadlocked highlights a seat without changing its state. -->
+          <ol class="seats" role="list" aria-labelledby="philosopher-legend-title">
+            <li id="p1" class="seat seat-1" data-state="thinking" data-deadlocked="false">
+              <span class="sr-only" data-i18n="philosopher.p1" data-i18n-ar="الفيلسوف 1">Philosopher 1</span>
+              <span class="seat-token" aria-hidden="true"><span class="philosopher-icon"></span><bdi class="seat-id" dir="ltr">P1</bdi></span>
+              <span class="seat-state" data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span>
+              <span class="deadlock-label" data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span>
+            </li>
+            <li id="p2" class="seat seat-2" data-state="thinking" data-deadlocked="false">
+              <span class="sr-only" data-i18n="philosopher.p2" data-i18n-ar="الفيلسوف 2">Philosopher 2</span>
+              <span class="seat-token" aria-hidden="true"><span class="philosopher-icon"></span><bdi class="seat-id" dir="ltr">P2</bdi></span>
+              <span class="seat-state" data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span>
+              <span class="deadlock-label" data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span>
+            </li>
+            <li id="p3" class="seat seat-3" data-state="thinking" data-deadlocked="false">
+              <span class="sr-only" data-i18n="philosopher.p3" data-i18n-ar="الفيلسوف 3">Philosopher 3</span>
+              <span class="seat-token" aria-hidden="true"><span class="philosopher-icon"></span><bdi class="seat-id" dir="ltr">P3</bdi></span>
+              <span class="seat-state" data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span>
+              <span class="deadlock-label" data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span>
+            </li>
+            <li id="p4" class="seat seat-4" data-state="thinking" data-deadlocked="false">
+              <span class="sr-only" data-i18n="philosopher.p4" data-i18n-ar="الفيلسوف 4">Philosopher 4</span>
+              <span class="seat-token" aria-hidden="true"><span class="philosopher-icon"></span><bdi class="seat-id" dir="ltr">P4</bdi></span>
+              <span class="seat-state" data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span>
+              <span class="deadlock-label" data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span>
+            </li>
+            <li id="p5" class="seat seat-5" data-state="thinking" data-deadlocked="false">
+              <span class="sr-only" data-i18n="philosopher.p5" data-i18n-ar="الفيلسوف 5">Philosopher 5</span>
+              <span class="seat-token" aria-hidden="true"><span class="philosopher-icon"></span><bdi class="seat-id" dir="ltr">P5</bdi></span>
+              <span class="seat-state" data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span>
+              <span class="deadlock-label" data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span>
+            </li>
+          </ol>
+
+          <!-- The owner badge shares the ID row, so showing it does not move the fork tile. -->
+          <ol class="forks" role="list" aria-labelledby="fork-legend-title">
+            <li id="f1" class="fork fork-1" data-state="available">
+              <span class="fork-icon" aria-hidden="true"></span>
+              <span class="fork-labels" dir="ltr" aria-hidden="true">
+                <bdi class="fork-id" dir="ltr" aria-hidden="true">F1</bdi>
+                <bdi class="fork-owner" dir="ltr" hidden></bdi>
+              </span>
+              <span class="fork-indicator" aria-hidden="true"></span>
+              <span class="sr-only fork-detail">
+                <span data-i18n="fork.f1" data-i18n-ar="الشوكة 1 بين الفيلسوفين 1 و2.">Fork 1 between philosophers 1 and 2.</span>
+                <span class="fork-state-text" data-i18n="fork.available" data-i18n-ar="متاحة.">Available.</span>
+              </span>
+            </li>
+            <li id="f2" class="fork fork-2" data-state="available">
+              <span class="fork-icon" aria-hidden="true"></span>
+              <span class="fork-labels" dir="ltr" aria-hidden="true">
+                <bdi class="fork-id" dir="ltr" aria-hidden="true">F2</bdi>
+                <bdi class="fork-owner" dir="ltr" hidden></bdi>
+              </span>
+              <span class="fork-indicator" aria-hidden="true"></span>
+              <span class="sr-only fork-detail">
+                <span data-i18n="fork.f2" data-i18n-ar="الشوكة 2 بين الفيلسوفين 2 و3.">Fork 2 between philosophers 2 and 3.</span>
+                <span class="fork-state-text" data-i18n="fork.available" data-i18n-ar="متاحة.">Available.</span>
+              </span>
+            </li>
+            <li id="f3" class="fork fork-3" data-state="available">
+              <span class="fork-icon" aria-hidden="true"></span>
+              <span class="fork-labels" dir="ltr" aria-hidden="true">
+                <bdi class="fork-id" dir="ltr" aria-hidden="true">F3</bdi>
+                <bdi class="fork-owner" dir="ltr" hidden></bdi>
+              </span>
+              <span class="fork-indicator" aria-hidden="true"></span>
+              <span class="sr-only fork-detail">
+                <span data-i18n="fork.f3" data-i18n-ar="الشوكة 3 بين الفيلسوفين 3 و4.">Fork 3 between philosophers 3 and 4.</span>
+                <span class="fork-state-text" data-i18n="fork.available" data-i18n-ar="متاحة.">Available.</span>
+              </span>
+            </li>
+            <li id="f4" class="fork fork-4" data-state="available">
+              <span class="fork-icon" aria-hidden="true"></span>
+              <span class="fork-labels" dir="ltr" aria-hidden="true">
+                <bdi class="fork-id" dir="ltr" aria-hidden="true">F4</bdi>
+                <bdi class="fork-owner" dir="ltr" hidden></bdi>
+              </span>
+              <span class="fork-indicator" aria-hidden="true"></span>
+              <span class="sr-only fork-detail">
+                <span data-i18n="fork.f4" data-i18n-ar="الشوكة 4 بين الفيلسوفين 4 و5.">Fork 4 between philosophers 4 and 5.</span>
+                <span class="fork-state-text" data-i18n="fork.available" data-i18n-ar="متاحة.">Available.</span>
+              </span>
+            </li>
+            <li id="f5" class="fork fork-5" data-state="available">
+              <span class="fork-icon" aria-hidden="true"></span>
+              <span class="fork-labels" dir="ltr" aria-hidden="true">
+                <bdi class="fork-id" dir="ltr" aria-hidden="true">F5</bdi>
+                <bdi class="fork-owner" dir="ltr" hidden></bdi>
+              </span>
+              <span class="fork-indicator" aria-hidden="true"></span>
+              <span class="sr-only fork-detail">
+                <span data-i18n="fork.f5" data-i18n-ar="الشوكة 5 بين الفيلسوفين 5 و1.">Fork 5 between philosophers 5 and 1.</span>
+                <span class="fork-state-text" data-i18n="fork.available" data-i18n-ar="متاحة.">Available.</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="legend" role="group" aria-labelledby="legend-title">
+          <h3 id="legend-title" class="sr-only" data-i18n="legend.title" data-i18n-ar="مفتاح الرسم">Diagram legend</h3>
+          <div class="legend-group">
+            <h4 id="philosopher-legend-title" data-i18n="legend.philosophers" data-i18n-ar="الفلاسفة">Philosophers</h4>
+            <ul role="list">
+              <li><span class="legend-dot thinking" aria-hidden="true"></span><span data-i18n="state.thinking" data-i18n-ar="يفكّر">Thinking</span></li>
+              <li><span class="legend-dot hungry" aria-hidden="true"></span><span data-i18n="state.hungry" data-i18n-ar="جائع">Hungry</span></li>
+              <li><span class="legend-dot eating" aria-hidden="true"></span><span data-i18n="state.eating" data-i18n-ar="يأكل">Eating</span></li>
+              <li><span class="legend-dot deadlocked" aria-hidden="true">!</span><span data-i18n="state.deadlocked" data-i18n-ar="في حالة تعطّل">In deadlock</span></li>
+            </ul>
+          </div>
+          <div class="legend-group">
+            <h4 id="fork-legend-title" data-i18n="legend.forks" data-i18n-ar="الشوكات">Forks</h4>
+            <ul role="list">
+              <li><span class="legend-dot available" aria-hidden="true"></span><span data-i18n="legend.available" data-i18n-ar="متاحة">Available</span></li>
+              <li><span class="legend-dot held" aria-hidden="true"></span><span data-i18n="legend.held" data-i18n-ar="محجوزة">Held</span></li>
+            </ul>
+            <p class="fork-legend-note" data-i18n="legend.forkOwner" data-i18n-ar="يظهر رمز الفيلسوف بجانب رمز الشوكة التي يمسك بها.">A held fork shows the holder’s ID beside its own.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="sidebar">
+        <section class="panel side-panel controls" aria-labelledby="controls-title">
+          <h2 id="controls-title" data-i18n="controls.title" data-i18n-ar="التحكّم في المحاكاة">Simulation controls</h2>
+          <label class="field-label" for="scenario" data-i18n="controls.scenario" data-i18n-ar="السيناريو">Scenario</label>
+          <select id="scenario" aria-describedby="scenario-description" disabled>
+            <option value="circular-wait" data-i18n="scenario.leftFirst" data-i18n-ar="الشوكة اليسرى أولًا">Left fork first</option>
+            <option value="resource-ordering" data-i18n="scenario.ordered" data-i18n-ar="التقاط الشوكات بالترتيب الرقمي">Ordered fork pickup</option>
+          </select>
+          <p id="scenario-description" data-i18n="scenario.leftFirstDescription" data-i18n-ar="إذا أمسك الجميع بالشوكة اليسرى وطلبوا اليمنى، ينتظر كل فيلسوف شوكة يمسكها جاره.">If all five hold their left fork and request their right fork, each waits for a fork held by a neighbor.</p>
+
+          <div class="speed-row">
+            <label class="field-label" for="simulation-speed" data-i18n="speed.label" data-i18n-ar="سرعة المحاكاة">Simulation speed</label>
+            <output id="speed-value" for="simulation-speed" dir="ltr">1×</output>
+          </div>
+          <input id="simulation-speed" type="range" min="0.5" max="2" step="0.25" value="1" dir="ltr" aria-describedby="speed-min speed-max" disabled>
+          <div class="range-ends" dir="ltr">
+            <bdi id="speed-min" dir="ltr">0.5×</bdi>
+            <bdi id="speed-max" dir="ltr">2×</bdi>
+          </div>
+
+          <div class="button-grid" aria-labelledby="playback-label" role="group">
+            <span id="playback-label" class="sr-only" data-i18n="controls.playback" data-i18n-ar="أزرار تشغيل المحاكاة">Playback controls</span>
+            <button id="start" class="primary" type="button" disabled><span class="control-icon play" aria-hidden="true"></span><span data-i18n="actions.start" data-i18n-ar="ابدأ">Start</span></button>
+            <button id="pause" type="button" disabled><span class="control-icon pause" aria-hidden="true"></span><span data-i18n="actions.pause" data-i18n-ar="إيقاف مؤقت">Pause</span></button>
+            <button id="step" type="button" disabled><span class="control-icon next" aria-hidden="true"></span><span data-i18n="actions.step" data-i18n-ar="خطوة واحدة">Step</span></button>
+            <button id="reset" type="button" disabled><span class="control-icon reset" aria-hidden="true">↻</span><span data-i18n="actions.reset" data-i18n-ar="إعادة الضبط">Reset</span></button>
+          </div>
+          <p class="preview-note" data-i18n="controls.staticPreview" data-i18n-ar="معاينة ثابتة. تُفعّل أدوات التحكم بعد ربط المحاكاة.">Static preview. Controls require the simulation engine.</p>
+        </section>
+
+        <section class="panel side-panel status-panel" aria-labelledby="status-title">
+          <div class="status-header">
+            <h2 id="status-title" data-i18n="status.title" data-i18n-ar="حالة النظام">System status</h2>
+            <span id="run-state" class="status-badge" data-i18n="status.idle" data-i18n-ar="خامل">Idle</span>
+          </div>
+          <div id="system-status" role="status">
+            <p class="status-summary" id="status-summary" data-i18n="status.initial" data-i18n-ar="جميع الفلاسفة يفكّرون، وكل الشوكات متاحة.">All philosophers are thinking. All forks are available.</p>
+            <dl class="status-metrics">
+              <div><dt data-i18n="status.mode" data-i18n-ar="وضع المحاكاة">Mode</dt><dd id="mode-state" data-i18n="scenario.leftFirst" data-i18n-ar="الشوكة اليسرى أولًا">Left fork first</dd></div>
+              <div><dt data-i18n="status.availableForks" data-i18n-ar="الشوكات المتاحة">Available forks</dt><dd id="available-count" dir="ltr">5 / 5</dd></div>
+              <div><dt data-i18n="status.waitingPhilosophers" data-i18n-ar="الفلاسفة المنتظرون">Waiting philosophers</dt><dd id="waiting-count" dir="ltr">0 / 5</dd></div>
+              <div><dt data-i18n="status.deadlock" data-i18n-ar="التعطّل">Deadlock</dt><dd id="deadlock-state" data-i18n="status.none" data-i18n-ar="لا يوجد">None</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="event-log" class="panel side-panel event-panel" aria-labelledby="event-log-title">
+          <h2 id="event-log-title" data-i18n="log.title" data-i18n-ar="سجلّ الأحداث">Event log</h2>
+          <!-- Future log entries go in the list. The live region announces additions. -->
+          <div class="log-box" role="log" aria-labelledby="event-log-title" aria-relevant="additions">
+            <p id="event-log-empty" data-i18n="log.empty" data-i18n-ar="ستظهر هنا طلبات الشوكات والتقاطها وتحريرها.">Fork requests, pickups, and releases will appear here.</p>
+            <ol id="event-log-list" class="event-list"></ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="deadlock-conditions" class="panel conditions-panel" aria-labelledby="conditions-title">
+      <div class="conditions-intro">
+        <h2 id="conditions-title" data-i18n="conditions.title" data-i18n-ar="متى يحدث التعطّل؟">When can deadlock occur?</h2>
+        <p data-i18n="conditions.summary" data-i18n-ar="لا يمكن أن يحدث التعطّل إلا إذا تحققت الشروط الأربعة الآتية معًا.">Deadlock can occur only when all four of these conditions hold at the same time.</p>
+      </div>
+      <dl class="condition-grid">
+        <div class="condition">
+          <dt data-i18n="conditions.mutualExclusion" data-i18n-ar="الاستبعاد المتبادل">Mutual Exclusion</dt>
+          <dd data-i18n="conditions.mutualExclusionText" data-i18n-ar="يستطيع فيلسوف واحد فقط استخدام الشوكة في أي لحظة.">Only one philosopher can use a given fork at a time.</dd>
+        </div>
+        <div class="condition">
+          <dt data-i18n="conditions.holdAndWait" data-i18n-ar="الإمساك والانتظار">Hold and Wait</dt>
+          <dd data-i18n="conditions.holdAndWaitText" data-i18n-ar="يمسك الفيلسوف بشوكة وينتظر شوكة أخرى يمسكها جاره.">A philosopher holds one fork while waiting for another fork held by a neighbor.</dd>
+        </div>
+        <div class="condition">
+          <dt data-i18n="conditions.noPreemption" data-i18n-ar="عدم نزع الموارد قسرًا">No Preemption</dt>
+          <dd data-i18n="conditions.noPreemptionText" data-i18n-ar="لا تُنتزع الشوكة من الفيلسوف الذي يمسك بها، بل يحرّرها بنفسه بعد الأكل.">A fork cannot be taken away from its holder. The holder releases it after eating.</dd>
+        </div>
+        <div class="condition">
+          <dt data-i18n="conditions.circularWait" data-i18n-ar="الانتظار الدائري">Circular Wait</dt>
+          <dd data-i18n="conditions.circularWaitText" data-i18n-ar="ينتظر كل فيلسوف شوكة يمسكها الفيلسوف التالي في دائرة مغلقة.">Each philosopher in the cycle waits for a fork held by the next philosopher.</dd>
+        </div>
+      </dl>
+      <p class="prevention-note"><strong data-i18n="prevention.label" data-i18n-ar="الوقاية بترتيب الموارد">Prevention by resource ordering</strong> <span data-i18n="scenario.orderedDescription" data-i18n-ar="يطلب كل فيلسوف الشوكة ذات الرقم الأصغر أولًا. وبهذا الترتيب المشترك لا تتشكّل دائرة انتظار.">Every philosopher requests the lower-numbered fork first. This common ordering prevents a circular wait.</span></p>
+    </section>
+
+    <footer class="page-footer">
+      <span data-i18n="footer.assignment" data-i18n-ar="الواجب 2">Assignment 2</span>
+      <span aria-hidden="true">·</span>
+      <span data-i18n="footer.university" data-i18n-ar="جامعة أم القرى">Umm Al-Qura University</span>
+    </footer>
+  </main>
+
+  <!-- Inert bilingual strings for later engine-driven states and log entries. -->
+  <template id="simulation-translations">
+    <span data-i18n="fork.held" data-i18n-ar="يمسك بها فيلسوف.">Held.</span>
+    <span data-i18n="fork.heldBy" data-i18n-ar="يمسك بها الفيلسوف {philosopher}.">Held by philosopher {philosopher}.</span>
+    <span data-i18n="status.running" data-i18n-ar="قيد التشغيل">Running</span>
+    <span data-i18n="status.paused" data-i18n-ar="متوقّف مؤقتًا">Paused</span>
+    <span data-i18n="status.detected" data-i18n-ar="تم رصد تعطّل">Detected</span>
+    <span data-i18n="status.deadlocked" data-i18n-ar="في حالة تعطّل">Deadlocked</span>
+    <span data-i18n="status.circularWaitSummary" data-i18n-ar="لا يستطيع أيّ فيلسوف في دائرة الانتظار المتابعة.">The philosophers in the circular wait cannot proceed.</span>
+    <span data-i18n="log.request" data-i18n-ar="الفيلسوف {philosopher} يطلب الشوكة {fork}.">Philosopher {philosopher} requests fork {fork}.</span>
+    <span data-i18n="log.acquire" data-i18n-ar="الفيلسوف {philosopher} يلتقط الشوكة {fork}.">Philosopher {philosopher} acquires fork {fork}.</span>
+    <span data-i18n="log.release" data-i18n-ar="الفيلسوف {philosopher} يحرّر الشوكة {fork}.">Philosopher {philosopher} releases fork {fork}.</span>
+    <span data-i18n="log.deadlock" data-i18n-ar="تم رصد تعطّل بسبب الانتظار الدائري.">Deadlock detected due to circular wait.</span>
+  </template>
+  <script src="simulation.js"></script>
+  <script src="interaction.js"></script>
+</body>
+</html>
